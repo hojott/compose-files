@@ -1,0 +1,11 @@
+services:
+  pilvitreeni:
+    container_name: pilvitreeni
+    image: maxhaxx/pilvitreeni
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pilvitreeni.rule=Host("pilvitreeni.kussi.fi")
+      - traefik.http.services.pilvitreeni.loadbalancer.server.port=8080
+      - traefik.http.routers.pilvitreeni.entrypoints=websecure
+      - traefik.http.routers.pilvitreeni.tls.certresolver=myresolver

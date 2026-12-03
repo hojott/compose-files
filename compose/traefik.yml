@@ -1,0 +1,48 @@
+services:
+  traefik:
+    container_name: traefik
+    image: traefik:v3.8
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=public
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entryPoint.to=websecure
+      - --entrypoints.web.http.redirections.entryPoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.asDefault=true
+      - --entrypoints.websecure.http.tls.certresolver=myresolver
+      - --entrypoints.websecure.http.middlewares=ratelimit
+      - --certificatesresolvers.myresolver.acme.tlschallenge=true
+      - --certificatesresolvers.myresolver.acme.email=sakkenino@gmail.com
+      - --certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json
+      - --accesslog=true
+      - --accesslog.filepath=/var/log/access.log
+      - --accesslog.format=common
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.traefik.tls.certresolver=
+      - traefik.http.middlewares.ratelimit.ratelimit.average=5
+      - traefik.http.middlewares.ratelimit.ratelimit.period=1s
+      - traefik.http.middlewares.ratelimit.ratelimit.burst=20
+    ports:
+      - 443:443
+      - 80:80
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/log/traefik/:/var/log/
+      - $DATA_DIR/letsencrypt:/letsencrypt
+    networks:
+      - public
+    cap_drop: [ALL]
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    restart: unless-stopped
+
+networks:
+  public:
+    name: public
+

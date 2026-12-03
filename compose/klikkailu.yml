@@ -1,0 +1,15 @@
+
+
+services:
+  klikkailu:
+    container_name: klikkailu
+    build: $BUILD_DIR/klikkailu
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.klikkailu.rule=Host("klikkailu.kussi.fi")
+      - traefik.http.services.klikkailu.loadbalancer.server.port=3000
+      - traefik.http.routers.klikkailu.entrypoints=websecure
+      - traefik.http.routers.klikkailu.tls.certresolver=myresolver

@@ -1,0 +1,36 @@
+include:
+  - $COMPOSE_DIR/traefik.yml
+  - $COMPOSE_DIR/fileserver.yml
+    #  - $COMPOSE_DIR/www.yml
+    #  - $COMPOSE_DIR/klikkailu.yml
+    #  - $COMPOSE_DIR/pdftopng.yml
+    #  - $COMPOSE_DIR/poppi.yml
+    #  - $COMPOSE_DIR/ubuntu.yml
+    #  - $COMPOSE_DIR/osrm_db.yml
+
+    # HEPPA
+    #  - $COMPOSE_DIR/heppa.yml
+    #  - $COMPOSE_DIR/heppa_db.yml
+
+    # CALENDAR
+    #  - $COMPOSE_DIR/etebase.yml
+    #  - $COMPOSE_DIR/etesync.yml
+    #  - $COMPOSE_DIR/etedav.yml
+
+    # TG_BOT
+    #  - $COMPOSE_DIR/ilvar_bot.yml
+    #  - $COMPOSE_DIR/lelzka_bot.yml
+
+    # DEPRACATED
+    #  - $COMPOSE_DIR/cv.yml
+    #  - $COMPOSE_DIR/portfolio.yml
+    #  - $COMPOSE_DIR/lauri.yml
+    #  - $COMPOSE_DIR/pilvitreeni.yml
+
+    # MINECRAFT
+    #  - $COMPOSE_DIR/koticraft.yml
+    #  - $COMPOSE_DIR/hallituscraft.yml
+    #  - $COMPOSE_DIR/createacolony.yml
+    #  - $COMPOSE_DIR/fuksicraft.yml
+    #  - $COMPOSE_DIR/lotrcraft.yml
+

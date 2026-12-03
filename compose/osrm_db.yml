@@ -1,0 +1,14 @@
+services:
+  osrm_db:
+    container_name: osrm_db
+    image: postgis/postgis
+    volumes:
+      - $DATA_DIR/osrm_db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=$OSRM_POSTGRES_USER
+      - POSTGRES_PASSWORD=$OSRM_POSTGRES_PASSWORD
+      - POSTGRES_DB=$OSRM_POSTGRES_DB
+    ports:
+      - $OSRM_POSTGRES_PORT:5432
+    restart: unless-stopped
+

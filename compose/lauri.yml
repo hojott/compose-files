@@ -1,0 +1,15 @@
+
+
+services:
+  lauri:
+    container_name: lauri
+    build: $BUILD_DIR/lauri
+    volumes:
+      - $DATA_DIR/lauri:/data
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.lauri.rule=Host("lauri.kussi.fi")
+      - traefik.http.services.lauri.loadbalancer.server.port=8080
+      - traefik.http.routers.lauri.entrypoints=websecure
+      - traefik.http.routers.lauri.tls.certresolver=myresolver

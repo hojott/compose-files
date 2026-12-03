@@ -1,0 +1,17 @@
+services:
+  heppa:
+    container_name: heppa
+    build: $BUILD_DIR/heppa
+    depends_on:
+      - heppa_db
+    environment:
+      - PRODUCTION=1
+      - DATABASE_URL=postgresql://$HEPPA_POSTGRES_USER:$HEPPA_POSTGRES_PASSWORD@heppa_db:$HEPPA_POSTGRES_PORT/$HEPPA_POSTGRES_DB
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.heppa.rule=Host("animu.kussi.fi")
+      - traefik.http.services.heppa.loadbalancer.server.port=8000
+      - traefik.http.routers.heppa.entrypoints=websecure
+      - traefik.http.routers.heppa.tls.certresolver=myresolver
+

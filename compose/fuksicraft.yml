@@ -1,0 +1,24 @@
+
+
+services:
+  fuksicraft:
+    container_name: fuksicraft
+    image: itzg/minecraft-server:stable
+    environment:
+      SERVER_NAME: "Fuksiryhma"
+      MOTD: "Fuksiryhmä :333"
+      TYPE: FABRIC
+      VERSION: 1.20.4
+      MAX_MEMORY: 3G
+      DIFFICULTY: hard
+      MAX_PLAYERS: 20
+      EULA: "true"
+    ports:
+      - 25567:25565
+      - 10.0.0.164:25565:25565
+    volumes:
+      - $DATA_DIR/fuksicraft:/data
+      - $BUILD_DIR/fuksicraft-mods:/mods:ro
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

@@ -1,0 +1,27 @@
+
+
+services:
+  hallituscraft:
+    container_name: hallituscraft
+    image: itzg/minecraft-server:stable
+    environment:
+      SERVER_NAME: "HallitusCraft"
+      MOTD: "Forwarded from �Noora: kiitos kussi"
+      SEED: "7631935347216959889"
+      TYPE: MODRINTH
+      VERSION: 1.21.5
+      MODRINTH_MODPACK: "https://modrinth.com/modpack/sop/version/1.21.5-0.2"
+      MAX_MEMORY: 4G
+      DIFFICULTY: hard
+      MAX_PLAYERS: 14
+      EULA: "true"
+      OP: $HALLITUSCRAFT_OP
+    ports:
+      #      - 10.0.0.165:25565:25565
+      - 6969:25565
+    volumes:
+      - $DATA_DIR/hallituscraft:/data
+      - $BUILD_DIR/hallituscraft-mods:/mods:ro
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

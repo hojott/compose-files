@@ -1,0 +1,28 @@
+
+
+services:
+  createacolony:
+    container_name: createacolony
+    image: itzg/minecraft-server:stable
+    environment:
+      SERVER_NAME: "Kussimaa"
+      MOTD: "Kussimaa :3"
+      SEED: "bllblblblblblbl"
+      MODPACK_PLATFORM: AUTO_CURSEFORGE
+      VERSION: 1.21.1
+      CF_SLUG: "createa-colony"
+      CF_API_KEY: "$CF_API_KEY"
+      CF_DOWNLOADS_REPO: "/downloads"
+      MAX_MEMORY: 2G
+      DIFFICULTY: hard
+      MAX_PLAYERS: 5
+      EULA: "true"
+      OP: "hojori"
+    ports:
+      - 6767:25565
+    volumes:
+      - $DATA_DIR/createacolony:/data
+      - $BUILD_DIR/createacolony-mods:/downloads
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

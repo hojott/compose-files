@@ -1,0 +1,13 @@
+
+
+services:
+  poppi:
+    container_name: poppi
+    build: $BUILD_DIR/poppi
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.poppi.rule=Host("poppi.kussi.fi")
+      - traefik.http.services.poppi.loadbalancer.server.port=8080
+      - traefik.http.routers.poppi.entrypoints=websecure
+      - traefik.http.routers.poppi.tls.certresolver=myresolver

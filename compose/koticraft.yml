@@ -1,0 +1,23 @@
+
+
+services:
+  koticraft:
+    container_name: koticraft
+    image: itzg/minecraft-server:stable
+    environment:
+      SERVER_NAME: "Koti"
+      MOTD: "Hävisin pelin xd"
+      VERSION: "1.21.5"
+      MAX_MEMORY: 3G
+      DIFFICULTY: hard
+      MAX_PLAYERS: 5
+      EULA: "true"
+    ports:
+      #  - 10.0.0.163:25565:25565
+      - 25565:25565
+    volumes:
+      - $DATA_DIR/koticraft:/data
+      - $BUILD_DIR/koticraft-mods:/mods:ro
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

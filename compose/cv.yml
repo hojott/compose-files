@@ -1,0 +1,15 @@
+
+
+services:
+  cv:
+    container_name: cv
+    build: $BUILD_DIR/cv
+    volumes:
+      - $DATA_DIR/cv:/data
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.cv.rule=Host("cv.kussi.fi")
+      - traefik.http.services.cv.loadbalancer.server.port=8080
+      - traefik.http.routers.cv.entrypoints=websecure
+      - traefik.http.routers.cv.tls.certresolver=myresolver

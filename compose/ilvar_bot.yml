@@ -1,0 +1,18 @@
+
+
+services:
+  ilvar_bot:
+    container_name: ilvar_bot
+    build: $BUILD_DIR/identitybot
+    volumes:
+      - $DATA_DIR/ilvar_bot:/data
+    environment:
+      - CHAT_ID=$ILVAR_BOT_CHATID
+      - IDENTITY_BOT_TOKEN=$ILVAR_BOT_TOKEN
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ilvar_bot.rule=Host("ilvari.kussi.fi")
+      - traefik.http.services.ilvar_bot.loadbalancer.server.port=3000
+      - traefik.http.routers.ilvar_bot.entrypoints=websecure
+      - traefik.http.routers.ilvar_bot.tls.certresolver=myresolver

@@ -1,0 +1,16 @@
+services:
+  lelzka_bot:
+    container_name: lelzka_bot
+    build: $BUILD_DIR/identitybot
+    volumes:
+      - $DATA_DIR/lelzka_bot:/data
+    environment:
+      - CHAT_ID=LELZKA_BOT_CHATID
+      - IDENTITY_BOT_TOKEN=$LELZKA_BOT_TOKEN
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.lelzka_bot.rule=Host("lelzka.kussi.fi")
+      - traefik.http.services.lelzka_bot.loadbalancer.server.port=3000
+      - traefik.http.routers.lelzka_bot.entrypoints=websecure
+      - traefik.http.routers.lelzka_bot.tls.certresolver=myresolver

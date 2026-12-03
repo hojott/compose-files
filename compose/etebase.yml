@@ -1,0 +1,22 @@
+
+
+services:
+  etebase:
+    container_name: etebase
+    image: victorrds/etesync:latest
+    volumes:
+      - $DATA_DIR/etebase:/data
+    environment:
+      - SUPER_USER=admin
+      - AUTO_UPDATE=true
+      - ALLOWED_HOSTS=localhost,etebase.kussi.fi,*.etebase.kussi.fi
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.etebase.rule=Host("etebase.kussi.fi")
+      - traefik.http.services.etebase.loadbalancer.server.port=3735
+      - traefik.http.routers.etebase.entrypoints=websecure
+      - traefik.http.routers.etebase.tls.certresolver=myresolver
+      - traefik.ws.etebase.rule=Host("etebase.kussi.fi")
+      - traefik.ws.port=8000
+      - traefik.ws.protocol=websecure

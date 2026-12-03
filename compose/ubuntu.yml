@@ -1,0 +1,15 @@
+
+
+services:
+  ubuntu:
+    container_name: ubuntu
+    build: $BUILD_DIR/ubuntu
+    volumes:
+      - $DATA_DIR/ubuntu:/app/templates
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ubuntu.rule=Host("ubuntu.kussi.fi")
+      - traefik.http.services.ubuntu.loadbalancer.server.port=8080
+      - traefik.http.routers.ubuntu.entrypoints=websecure
+      - traefik.http.routers.ubuntu.tls.certresolver=myresolver

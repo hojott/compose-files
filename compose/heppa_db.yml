@@ -1,0 +1,14 @@
+services:
+  heppa_db:
+    container_name: heppa_db
+    image: postgres:alpine
+    volumes:
+      - $DATA_DIR/heppa_db:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=$HEPPA_POSTGRES_USER
+      - POSTGRES_PASSWORD=$HEPPA_POSTGRES_PASSWORD
+      - POSTGRES_DB=$HEPPA_POSTGRES_DB
+    ports:
+      - $HEPPA_POSTGRES_PORT:5432
+    restart: unless-stopped
+

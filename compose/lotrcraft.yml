@@ -1,0 +1,23 @@
+
+
+services:
+  lotrcraft:
+    container_name: lotrcraft
+    image: itzg/minecraft-server:java8-multiarch
+    environment:
+      SERVER_NAME: "LOTR"
+      MOTD: "I want to see the mountains, Gandalf"
+      TYPE: FORGE
+      VERSION: 1.7.10
+      MAX_MEMORY: 3G
+      DIFFICULTY: hard
+      LEVEL_TYPE: middleearth
+      EULA: "true"
+    ports:
+      - 25566:25565
+    volumes:
+      - $DATA_DIR/lotrcraft:/data
+      - $BUILD_DIR/lotrcraft-mods:/mods:ro
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

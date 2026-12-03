@@ -1,0 +1,11 @@
+services:
+  www:
+    container_name: www
+    build: "${BUILD_DIR}/www"
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.www.rule=Host("kussi.fi") || Host("www.kussi.fi")
+      - traefik.http.services.www.loadbalancer.server.port=5173
+      - traefik.http.routers.www.entrypoints=websecure
+      - traefik.http.routers.www.tls.certresolver=myresolver

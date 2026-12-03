@@ -1,0 +1,16 @@
+
+
+services:
+  etedav:
+    container_name: etedav
+    build: $BUILD_DIR/etedav
+    volumes:
+      - $DATA_DIR/etedav:/data
+    environment:
+      - ETEBASE_SERVER="https://etebase.kussi.fi:443"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.etedav.rule=Host("dav.etebase.kussi.fi")
+      - traefik.http.services.etedav.loadbalancer.server.port=37358
+      - traefik.http.routers.etedav.entrypoints=websecure
+      - traefik.http.routers.etedav.tls.certresolver=myresolver

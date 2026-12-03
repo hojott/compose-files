@@ -1,0 +1,15 @@
+
+
+services:
+  portfolio:
+    container_name: portfolio
+    build: $BUILD_DIR/portfolio
+    volumes:
+      - $DATA_DIR/portfolio:/data
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.portfolio.rule=Host("portfolio.kussi.fi")
+      - traefik.http.services.portfolio.loadbalancer.server.port=8080
+      - traefik.http.routers.portfolio.entrypoints=websecure
+      - traefik.http.routers.portfolio.tls.certresolver=myresolver

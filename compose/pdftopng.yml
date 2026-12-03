@@ -1,0 +1,12 @@
+
+
+services:
+  pdftopng:
+    container_name: pdftopng
+    build: $BUILD_DIR/pdftopng
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pdftopng.rule=Host("pdf-to-png.kussi.fi")
+      - traefik.http.services.pdftopng.loadbalancer.server.port=3000
+      - traefik.http.routers.pdftopng.entrypoints=websecure
+      - traefik.http.routers.pdftopng.tls.certresolver=myresolver
