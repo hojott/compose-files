@@ -1,9 +1,10 @@
 services:
   fileserver: 
     container_name: fileserver
-    build: 
-      context: $BUILD_DIR/fileserver
-      network: host
+    extends:
+      file: base.yml
+      service: base
+    build: $BUILD_DIR/fileserver
     volumes:
       - $DATA_DIR/fileserver:/data:ro
     networks:
@@ -12,9 +13,5 @@ services:
       - traefik.enable=true
       - traefik.http.routers.fileserver.rule=Host("files.kussi.fi") || Host("serve.kussi.fi")
       - traefik.http.services.fileserver.loadbalancer.server.port=8080
-    cap_drop: [ALL]
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
     restart: unless-stopped
 

@@ -1,4 +1,5 @@
 include:
+# - $COMPOSE_DIR/base.yml
   - $COMPOSE_DIR/traefik.yml
   - $COMPOSE_DIR/fileserver.yml
     #  - $COMPOSE_DIR/www.yml

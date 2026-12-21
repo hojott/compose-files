@@ -1,6 +1,9 @@
 services:
   traefik:
     container_name: traefik
+    extends:
+      file: base.yml
+      service: base
     image: traefik:v3.8
     command:
       - --providers.docker=true
@@ -34,12 +37,8 @@ services:
       - $DATA_DIR/letsencrypt:/letsencrypt
     networks:
       - public
-    cap_drop: [ALL]
     cap_add:
       - NET_BIND_SERVICE
-    security_opt:
-      - no-new-privileges:true
-    read_only: true
     restart: unless-stopped
 
 networks:
